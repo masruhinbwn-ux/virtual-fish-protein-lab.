@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtual Fish Protein Lab | THP</title>
+<style>
+:root{--navy:#082d4d;--blue:#087eae;--cyan:#20b8c7;--ice:#eaf7fb;--orange:#f39a3c;--ink:#173247;--muted:#5f7482;--white:#fff;--green:#18866b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:#f3f8fb;color:var(--ink)}
+header{background:linear-gradient(120deg,#082d4d,#087eae 68%,#20b8c7);color:white;padding:26px max(5vw,22px) 24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{font-size:12px;letter-spacing:2px;font-weight:800;opacity:.85}.tag{border:1px solid #ffffff66;border-radius:30px;padding:7px 12px;font-size:12px}
+h1{font-size:clamp(27px,4vw,43px);margin:15px 0 8px;max-width:850px;line-height:1.1}.lead{max-width:760px;color:#e2f6fb;line-height:1.6;margin:0}
+main{max-width:1180px;margin:24px auto;padding:0 20px 40px}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.panel{background:white;border:1px solid #dceaf0;border-radius:18px;padding:20px;box-shadow:0 8px 24px #12334b0a}
+.panel h2{font-size:19px;margin:0 0 8px;color:var(--navy)}.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 16px}
+.lab{background:radial-gradient(circle at 50% 35%,#d9f4f7,#c3e7f0 48%,#eaf5fa);border-radius:16px;min-height:320px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.lab:after{content:"";position:absolute;inset:auto 0 0;height:55px;background:linear-gradient(transparent,#8acbd7aa)}
+.protein{position:relative;width:260px;height:220px;transition:all .5s;filter:drop-shadow(0 10px 8px #15556a33)}
+.strand{position:absolute;width:180px;height:13px;border-radius:20px;background:linear-gradient(90deg,#087eae,#25bdc3);left:40px;top:100px;transform:rotate(-20deg);box-shadow:0 0 0 5px #ffffff55;transition:all .6s}
+.strand:before,.strand:after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#f39a3c;top:-1px}.strand:before{left:18px}.strand:after{right:18px}
+.strand.s2{transform:rotate(22deg);top:120px;background:linear-gradient(90deg,#20b8c7,#087eae)}
+.strand.s3{transform:rotate(2deg);top:80px;left:55px;width:150px;background:linear-gradient(90deg,#0d668e,#43c5b7)}
+.protein.denatured .strand{transform:rotate(50deg) translate(35px,-12px);width:220px;left:10px}.protein.denatured .s2{transform:rotate(-38deg) translate(-25px,18px);width:210px}.protein.denatured .s3{transform:rotate(83deg) translate(20px,10px);left:80px}
+.protein.gel .strand{transform:rotate(32deg) translate(15px,4px);width:230px;left:8px}.protein.gel .s2{transform:rotate(-28deg) translate(-12px,8px);width:230px}.protein.gel .s3{transform:rotate(88deg);left:120px;top:65px;height:11px}
+.bubble{position:absolute;border-radius:50%;background:#ffffff77;border:1px solid #fff;width:15px;height:15px;animation:float 4s infinite ease-in-out}.b1{top:45px;left:20%}.b2{top:70%;left:75%;animation-delay:1s}.b3{top:20%;right:18%;animation-delay:2s}
+@keyframes float{50%{transform:translateY(-15px)}}
+.state{position:absolute;left:16px;bottom:14px;z-index:2;background:#ffffffdd;padding:8px 12px;border-radius:30px;font-size:12px;font-weight:700;color:var(--navy)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.control{background:#f6fafc;padding:13px;border-radius:12px}.control label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}.control input{width:100%;accent-color:var(--blue)}.value{color:var(--blue)}
+.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer}.btn.secondary{background:#e8f3f7;color:var(--navy)}.btn.orange{background:var(--orange);color:#3b2a16}
+.readout{margin-top:14px;padding:14px;border-radius:12px;background:#edf8fa;border-left:4px solid var(--cyan);font-size:14px;line-height:1.55}.readout strong{color:var(--navy)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.step{padding:10px 8px;text-align:center;border-radius:10px;background:#f1f6f8;font-size:12px;color:var(--muted);font-weight:700}.step.active{background:#dff5f5;color:#086b7b;outline:1px solid #75d4d3}
+.ai{background:linear-gradient(135deg,#f0f8fb,#fff7eb)}textarea{width:100%;min-height:85px;border:1px solid #d4e4ea;border-radius:10px;padding:11px;font:inherit;resize:vertical} .answer{background:white;border:1px solid #dceaf0;border-radius:12px;padding:12px;margin-top:10px;min-height:55px;font-size:13px;line-height:1.55;white-space:pre-wrap}
+.quizq{font-weight:700;line-height:1.5;margin:10px 0}.option{display:block;padding:10px;border:1px solid #dceaf0;border-radius:10px;margin:7px 0;cursor:pointer;font-size:13px}.option input{margin-right:8px}.feedback{font-size:13px;margin-top:10px;font-weight:700}
+footer{text-align:center;color:#718592;font-size:12px;padding:22px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.controls{grid-template-columns:1fr}.lab{min-height:270px}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand">VIRTUAL FISH PROTEIN LAB · THP</div><div class="tag">Media belajar interaktif · Prototype 1.0</div></div>
+<h1>Jelajahi Denaturasi & Gelasi Protein Ikan</h1><p class="lead">Laboratorium virtual untuk memahami bagaimana panas dan kondisi proses mengubah struktur protein ikan hingga membentuk jaringan gel pada surimi.</p></header>
+<main>
+<div class="layout">
+<section class="panel"><h2>01 · Simulasi struktur protein</h2><p class="sub">Ubah parameter proses. Amati representasi konseptual perubahan struktur protein. Visualisasi ini bersifat edukatif, bukan model molekuler berskala atom.</p>
+<div class="lab"><div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div>
+<div id="protein" class="protein"><div class="strand"></div><div class="strand s2"></div><div class="strand s3"></div></div><div class="state" id="state">Struktur relatif terlipat</div></div>
+<div class="steps"><div class="step active" id="st0">1 · Protein asli</div><div class="step" id="st1">2 · Denaturasi</div><div class="step" id="st2">3 · Gelasi</div></div>
+<div class="controls">
+<div class="control"><label for="temp">Suhu proses <span class="value" id="tempv">25 °C</span></label><input id="temp" type="range" min="0" max="100" value="25"></div>
+<div class="control"><label for="salt">Kadar garam <span class="value" id="saltv">1.0%</span></label><input id="salt" type="range" min="0" max="3" step=".1" value="1"></div>
+<div class="control"><label for="ph">pH adonan <span class="value" id="phv">7.0</span></label><input id="ph" type="range" min="4" max="9" step=".1" value="7"></div>
+<div class="control"><label for="time">Waktu pemanasan <span class="value" id="timev">10 menit</span></label><input id="time" type="range" min="0" max="60" value="10"></div>
+</div>
+<div class="buttons"><button class="btn" onclick="runSim()">Jalankan simulasi</button><button class="btn secondary" onclick="resetSim()">Atur ulang</button></div>
+<div class="readout" id="readout"><strong>Interpretasi:</strong> Pada suhu rendah, protein relatif mempertahankan struktur alaminya. Protein miofibril berperan penting dalam pembentukan tekstur produk ikan.</div>
+</section>
+<aside class="panel"><h2>02 · Pahami konsepnya</h2><p class="sub">Pilih tahapan untuk melihat konsep utama dan kaitannya dengan pengolahan surimi.</p>
+<div class="buttons"><button class="btn secondary" onclick="showConcept(0)">Protein asli</button><button class="btn secondary" onclick="showConcept(1)">Denaturasi</button><button class="btn secondary" onclick="showConcept(2)">Gelasi</button></div>
+<div class="readout" id="concept"><strong>Protein asli</strong><br>Protein memiliki struktur tiga dimensi yang dipertahankan oleh interaksi intramolekul. Pada daging ikan, protein miofibril seperti miosin berkontribusi terhadap sifat fungsional dan tekstur.</div>
+<div style="height:16px"></div><h2>03 · Tutor GenAI</h2><p class="sub">Tulis pertanyaan. Tombol di bawah menyiapkan prompt kontekstual untuk digunakan pada ChatGPT sebagai tutor generatif.</p>
+<div class="ai"><textarea id="question" placeholder="Contoh: Mengapa pemanasan dapat menyebabkan protein ikan terdenaturasi?"></textarea>
+<div class="buttons"><button class="btn orange" onclick="makePrompt()">Siapkan prompt tutor AI</button><button class="btn secondary" onclick="copyPrompt()">Salin prompt</button></div>
+<div class="answer" id="aiout">Prompt tutor akan muncul di sini. Salin lalu kirimkan ke ChatGPT untuk memperoleh penjelasan generatif.</div></div>
+</aside>
+</div>
+<div class="layout" style="margin-top:18px">
+<section class="panel"><h2>04 · Uji pemahaman</h2><p class="sub">Pilih jawaban terbaik. Umpan balik diberikan setelah mahasiswa memeriksa jawabannya.</p>
+<div class="quizq">Mengapa protein miofibril penting dalam pembentukan gel surimi?</div>
+<label class="option"><input type="radio" name="q" value="a"> Karena protein miofibril menjadi sumber utama pigmen merah ikan.</label>
+<label class="option"><input type="radio" name="q" value="b"> Karena protein miofibril, terutama miosin, dapat berinteraksi membentuk jaringan gel saat proses yang sesuai.</label>
+<label class="option"><input type="radio" name="q" value="c"> Karena protein miofibril mengubah seluruh air menjadi lemak.</label>
+<button class="btn" onclick="checkQuiz()">Periksa jawaban</button><div class="feedback" id="feedback"></div>
+</section>
+<section class="panel"><h2>05 · Refleksi proses</h2><p class="sub">Gunakan pertanyaan ini untuk menghubungkan simulasi dengan praktik pengolahan hasil perikanan.</p>
+<ol style="font-size:14px;line-height:1.7;padding-left:20px"><li>Apa perbedaan denaturasi dan gelasi?</li><li>Mengapa suhu dan waktu pemanasan perlu dikendalikan?</li><li>Bagaimana garam membantu ekstraksi protein miofibril pada surimi?</li></ol>
+<div class="readout"><strong>Catatan ilmiah:</strong> Pembentukan gel dipengaruhi jenis protein, konsentrasi garam, pH, suhu, waktu, serta tahapan pemanasan. Respons aktual bergantung pada bahan baku dan kondisi proses.</div>
+</section></div>
+</main><footer>Prototype pembelajaran Kimia Pangan · Program Studi Teknologi Hasil Perikanan · Universitas Sunan Gresik</footer>
+<script>
+const $=id=>document.getElementById(id);
+function updateLabels(){$('tempv').textContent=$('temp').value+' °C';$('saltv').textContent=Number($('salt').value).toFixed(1)+'%';$('phv').textContent=Number($('ph').value).toFixed(1);$('timev').textContent=$('time').value+' menit'}
+['temp','salt','ph','time'].forEach(id=>$(id).addEventListener('input',updateLabels));
+function stage(){let t=+$('temp').value,tm=+$('time').value;if(t<40||tm<5)return 0;if(t<65||tm<15)return 1;return 2}
+function runSim(){let s=stage(),t=+$('temp').value,salt=+$('salt').value,ph=+$('ph').value,tm=+$('time').value;
+$('protein').className='protein '+(s===1?'denatured':s===2?'gel':'');['st0','st1','st2'].forEach((id,i)=>$(id).classList.toggle('active',i===s));
+let title=['Struktur relatif terlipat','Struktur mulai terbuka','Jaringan gel terbentuk (skematis)'][s];$('state').textContent=title;
+let msg=s===0?'Pada kondisi simulasi ini, protein relatif belum mengalami perubahan akibat panas yang besar. Struktur dan interaksi protein masih relatif terjaga.':s===1?'Pemanasan dapat mengganggu interaksi yang mempertahankan struktur protein. Protein membuka (unfolding) dan gugus yang sebelumnya tersembunyi dapat terekspos.':'Pada kondisi pemanasan yang sesuai, protein yang terdenaturasi dapat berinteraksi dan membentuk jaringan tiga dimensi yang memerangkap air. Ini merupakan gambaran konseptual gelasi.';
+if(salt<.5)msg+=' Kadar garam simulasi rendah; ekstraksi protein miofibril dapat kurang optimal.';else if(salt>2)msg+=' Kadar garam simulasi relatif tinggi; evaluasi formulasi dan rasa produk tetap diperlukan.';
+if(ph<5.5||ph>8.5)msg+=' pH berada di luar rentang netral; perubahan muatan protein dapat memengaruhi kelarutan dan interaksi.';
+$('readout').innerHTML='<strong>Interpretasi:</strong> '+msg+' <br><small>Parameter: '+t+' °C; '+salt.toFixed(1)+'% garam; pH '+ph.toFixed(1)+'; '+tm+' menit. Ambang tahap hanya aturan visual untuk pembelajaran, bukan rekomendasi proses industri.</small>'}
+function resetSim(){$('temp').value=25;$('salt').value=1;$('ph').value=7;$('time').value=10;updateLabels();runSim()}
+const concepts=[
+['Protein asli','Protein memiliki struktur tiga dimensi yang dipertahankan oleh interaksi intramolekul. Pada daging ikan, protein miofibril seperti miosin berkontribusi terhadap sifat fungsional dan tekstur.'],
+['Denaturasi','Denaturasi adalah perubahan struktur tingkat tinggi protein tanpa harus memutus seluruh ikatan peptida. Panas, pH, dan kondisi ionik dapat mengubah konformasi serta sifat fungsional protein.'],
+['Gelasi','Gelasi adalah pembentukan jaringan tiga dimensi protein yang dapat memerangkap air. Pada surimi, protein miofibril yang terekstrak dan mengalami perubahan struktur dapat membentuk tekstur elastis melalui tahapan pemanasan yang terkendali.']];
+function showConcept(i){$('concept').innerHTML='<strong>'+concepts[i][0]+'</strong><br>'+concepts[i][1];$('protein').className='protein '+(i===1?'denatured':i===2?'gel':'');['st0','st1','st2'].forEach((id,j)=>$(id).classList.toggle('active',i===j));$('state').textContent=['Struktur relatif terlipat','Struktur mulai terbuka','Jaringan gel terbentuk (skematis)'][i]}
+function makePrompt(){let q=$('question').value.trim();if(!q){$('aiout').textContent='Tuliskan pertanyaan terlebih dahulu.';return}
+let prompt='Anda adalah tutor ahli Kimia Pangan untuk mahasiswa Teknologi Hasil Perikanan. Jelaskan dengan bahasa Indonesia yang jelas dan bertahap tentang denaturasi dan gelasi protein ikan pada surimi. Hubungkan jawaban dengan protein miofibril (terutama miosin), pengaruh suhu, waktu, garam, dan pH. Gunakan analogi sederhana, contoh aplikasi pengolahan ikan, lalu berikan satu pertanyaan cek pemahaman. Hindari mengarang angka proses optimum; jika data spesifik diperlukan, jelaskan bahwa kondisi bergantung pada bahan dan metode. Pertanyaan mahasiswa: '+q;
+$('aiout').textContent=prompt;window.currentPrompt=prompt}
+function copyPrompt(){let p=window.currentPrompt||$('aiout').textContent;navigator.clipboard?.writeText(p).then(()=>$('aiout').textContent+='\\n\\n[Prompt disalin.]').catch(()=>{});}
+function checkQuiz(){let a=document.querySelector('input[name="q"]:checked');$('feedback').textContent=!a?'Pilih salah satu jawaban terlebih dahulu.':a.value==='b'?'Benar. Protein miofibril, terutama miosin, berperan dalam pembentukan jaringan gel surimi.':'Belum tepat. Coba ingat kembali fungsi protein miofibril dalam membentuk tekstur gel.';$('feedback').style.color=a&&a.value==='b'?'#18866b':'#b65b28'}
+updateLabels();
+</script></body></html>
